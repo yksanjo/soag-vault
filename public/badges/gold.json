@@ -1,0 +1,18 @@
+{
+  "name": "Barutan Gold Claws",
+  "symbol": "BARUTAN",
+  "description": "Crossed claws crackling with current. 365-day SOAG lock. 2.0x Holder Hunt multiplier. Soulbound — earned, never traded.",
+  "image": "https://vault.soag.fun/badges/gold.png",
+  "external_url": "https://vault.soag.fun",
+  "attributes": [
+    { "trait_type": "Tier", "value": "Gold" },
+    { "trait_type": "Tier (JP)", "value": "バルタン金" },
+    { "trait_type": "Lock Duration", "value": "365 days" },
+    { "trait_type": "Holder Hunt Multiplier", "value": "2.0x" },
+    { "trait_type": "Soulbound", "value": "Yes" }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [{ "uri": "https://vault.soag.fun/badges/gold.png", "type": "image/png" }]
+  }
+}

@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --panel: #13131a;
+  --accent: #ff3d6e;
+  --text: #f1f1f5;
+  --text-dim: #8a8a98;
+  --border: #23232e;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.tier-bronze { color: #b87333; }
+.tier-silver { color: #c0c0c0; }
+.tier-gold   { color: #ffd700; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+.btn:hover { opacity: 0.9; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }

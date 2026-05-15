@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="goldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1505"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <linearGradient id="goldClaw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe680"/>
+      <stop offset="1" stop-color="#b88a10"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3a8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="14" fill="url(#goldBg)"/>
+  <circle cx="100" cy="100" r="80" fill="url(#goldGlow)"/>
+  <rect x="3" y="3" width="194" height="194" rx="12" fill="none" stroke="#ffd700" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- electric arcs -->
+  <g stroke="#fff3a8" stroke-width="1.2" fill="none" opacity="0.85">
+    <path d="M 20 50 L 35 60 L 28 75 L 45 85"/>
+    <path d="M 180 50 L 165 60 L 172 75 L 155 85"/>
+    <path d="M 30 150 L 50 145 L 45 130"/>
+    <path d="M 170 150 L 150 145 L 155 130"/>
+  </g>
+  <!-- left claw -->
+  <g transform="translate(75 105) rotate(-35)">
+    <path d="M -22 -45 Q -28 -8 -18 28 Q -8 34 -2 16 Q -6 -8 -8 -45 Z"
+          fill="url(#goldClaw)" stroke="#3a2a05" stroke-width="2"/>
+    <path d="M 22 -45 Q 28 -8 18 28 Q 8 34 2 16 Q 6 -8 8 -45 Z"
+          fill="url(#goldClaw)" stroke="#3a2a05" stroke-width="2"/>
+    <path d="M -18 28 Q 0 44 18 28 L 14 54 L -14 54 Z"
+          fill="url(#goldClaw)" stroke="#3a2a05" stroke-width="2"/>
+  </g>
+  <!-- right claw -->
+  <g transform="translate(125 105) rotate(35)">
+    <path d="M -22 -45 Q -28 -8 -18 28 Q -8 34 -2 16 Q -6 -8 -8 -45 Z"
+          fill="url(#goldClaw)" stroke="#3a2a05" stroke-width="2"/>
+    <path d="M 22 -45 Q 28 -8 18 28 Q 8 34 2 16 Q 6 -8 8 -45 Z"
+          fill="url(#goldClaw)" stroke="#3a2a05" stroke-width="2"/>
+    <path d="M -18 28 Q 0 44 18 28 L 14 54 L -14 54 Z"
+          fill="url(#goldClaw)" stroke="#3a2a05" stroke-width="2"/>
+  </g>
+  <text x="100" y="178" text-anchor="middle" font-family="Space Grotesk, sans-serif"
+        font-size="14" font-weight="700" fill="#ffd700" letter-spacing="2">GOLD</text>
+</svg>
