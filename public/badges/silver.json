@@ -2,8 +2,8 @@
   "name": "Barutan Silver Claws",
   "symbol": "BARUTAN",
   "description": "Crossed claws. 90-day SOAG lock. 1.5x Holder Hunt multiplier. Soulbound — earned, never traded.",
-  "image": "https://vault.soag.fun/badges/silver.png",
-  "external_url": "https://vault.soag.fun",
+  "image": "https://vault.musicailab.com/badges/silver.svg",
+  "external_url": "https://vault.musicailab.com",
   "attributes": [
     { "trait_type": "Tier", "value": "Silver" },
     { "trait_type": "Tier (JP)", "value": "バルタン銀" },
@@ -13,6 +13,6 @@
   ],
   "properties": {
     "category": "image",
-    "files": [{ "uri": "https://vault.soag.fun/badges/silver.png", "type": "image/png" }]
+    "files": [{ "uri": "https://vault.musicailab.com/badges/silver.svg", "type": "image/svg+xml" }]
   }
 }

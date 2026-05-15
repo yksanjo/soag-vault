@@ -31,7 +31,7 @@ The proven Solana pattern for extending a memecoin without a second token:
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
-│  Browser (vault.soag.fun)                                          │
+│  Browser (vault.musicailab.com)                                          │
 │  ┌─────────────────────────────────────────────┐                  │
 │  │ LockForm  ── @streamflow/stream SDK ──┐    │                  │
 │  │           ── wallet adapter (sign) ───┤    │                  │

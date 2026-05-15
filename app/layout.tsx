@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "SOAG Vault — Barutan Badges",
     description:
       "Lock $SOAG. Earn バルタン badges. 1.2× / 1.5× / 2× Holder Hunt multipliers. Soulbound.",
-    url: "https://vault.soag.fun",
+    url: "https://vault.musicailab.com",
     siteName: "SOAG Vault",
   },
 };

@@ -44,7 +44,7 @@ async function main() {
       merkleTree,
       maxDepth: 14,
       maxBufferSize: 64,
-      canopyDepth: 11,
+      canopyDepth: 8,
       public: false,
     })
   ).sendAndConfirm(umi);

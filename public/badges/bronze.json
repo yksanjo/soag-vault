@@ -2,8 +2,8 @@
   "name": "Barutan Bronze Claw",
   "symbol": "BARUTAN",
   "description": "One claw raised. 30-day SOAG lock. 1.2x Holder Hunt multiplier. Soulbound — earned, never traded.",
-  "image": "https://vault.soag.fun/badges/bronze.png",
-  "external_url": "https://vault.soag.fun",
+  "image": "https://vault.musicailab.com/badges/bronze.svg",
+  "external_url": "https://vault.musicailab.com",
   "attributes": [
     { "trait_type": "Tier", "value": "Bronze" },
     { "trait_type": "Tier (JP)", "value": "バルタン銅" },
@@ -13,6 +13,6 @@
   ],
   "properties": {
     "category": "image",
-    "files": [{ "uri": "https://vault.soag.fun/badges/bronze.png", "type": "image/png" }]
+    "files": [{ "uri": "https://vault.musicailab.com/badges/bronze.svg", "type": "image/svg+xml" }]
   }
 }

@@ -7,7 +7,7 @@
 - [ ] Badge authority keypair generated, funded with ~1 SOL for tx fees
 - [ ] `npm run setup:tree` run, tree + collection addresses in `.env.local`
 - [ ] Badge metadata uploaded to Arweave/IPFS, `BADGE_METADATA_BASE_URL` set
-- [ ] `vault.soag.fun` DNS pointed at Vercel (or chosen host)
+- [ ] `vault.musicailab.com` DNS pointed at Vercel (or chosen host)
 - [ ] Test lock + badge mint on devnet end-to-end
 - [ ] Holder Hunt patched, `BARUTAN_VAULT_API_URL` set, deployed
 - [ ] `scripts/sync-badges.ts` cron installed on yojinbot Pi
@@ -31,7 +31,7 @@ no peg to defend. Just SOAG, locked harder, paid back more.
 
 Day-1 lockers get a permanent OG mark on their badge.
 
-Lock now: https://vault.soag.fun
+Lock now: https://vault.musicailab.com
 ```
 
 ---
@@ -48,7 +48,7 @@ Every Holder Hunt win pays you a multiple of base.
 No second token. No peg. No LP to defend.
 Just SOAG, locked harder, paid back more.
 
-https://vault.soag.fun
+https://vault.musicailab.com
 
 2/
 Three tiers, three claws.
@@ -83,7 +83,7 @@ First 48 hours = OG cohort.
 Lock anything → on-chain snapshot at T+48h → permanent OG mark on every
 badge minted in that window. Counts forever, across tier upgrades.
 
-Lock: https://vault.soag.fun
+Lock: https://vault.musicailab.com
 Holder Hunt: t.me/holderhunt
 ```
 
@@ -110,7 +110,7 @@ offers you 100 SOL, they can't take it.
 A: New lock at a higher tier → sync job burns the old badge, mints the new.
 Your Holder Hunt payouts immediately reflect the higher multiplier.
 
-**Q: What if vault.soag.fun is down?**
+**Q: What if vault.musicailab.com is down?**
 A: Holder Hunt falls back to base (1.0×) payouts. No badge lookup, no
 multiplier — but no blocked payout either.
 

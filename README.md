@@ -45,7 +45,7 @@ npm run dev
 
 ## Production deploy
 
-- **Hosting**: Vercel, free tier is fine for v1. Custom-domain `vault.soag.fun`.
+- **Hosting**: Vercel, free tier is fine for v1. Custom-domain `vault.musicailab.com`.
 - **RPC**: Helius free tier is rate-limited; expect to upgrade once Holder Hunt
   starts looking up badges every payout.
 - **Badge authority keypair**: kept on the server (not in git, not in env vars
@@ -93,7 +93,7 @@ Holder Hunt patches in `~/holder-hunt/`:
   and an in-process cache. Fails open to 1.0× on network errors.
 - `holder_hunt/payouts.py` — calls `barutan.apply_multipliers(rows, url)` before
   rendering the CSV. Original `amount` preserved as `base_amount` for the report.
-- `.env.example` — `BARUTAN_VAULT_API_URL` (defaults to `https://vault.soag.fun/api/badge`).
+- `.env.example` — `BARUTAN_VAULT_API_URL` (defaults to `https://vault.musicailab.com/api/badge`).
 
 ## Security
 
