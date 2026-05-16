@@ -1,6 +1,8 @@
 import {
   StreamflowSolana,
   ICluster,
+  StreamDirection,
+  StreamType,
   type ICreateStreamData,
   type Stream,
 } from "@streamflow/stream";
@@ -96,11 +98,23 @@ export async function createSoagLock(args: {
 
 export async function getLocksForOwner(owner: PublicKey): Promise<LockSummary[]> {
   const client = solanaStreamClient();
-  const streams = (await client.get({ address: owner.toBase58() })) as Array<
-    [string, Stream]
-  >;
-
   const soagMint = getSoagMint().toBase58();
+  const ownerStr = owner.toBase58();
+
+  // Query both directions because users lock to themselves (sender = recipient).
+  // SDK throws on wallets with zero streams — catch and treat as empty.
+  let streams: Array<[string, Stream]> = [];
+  try {
+    streams = (await client.get({
+      address: ownerStr,
+      type: StreamType.All,
+      direction: StreamDirection.All,
+    })) as Array<[string, Stream]>;
+  } catch (e) {
+    console.warn("[streamflow] get() threw for", ownerStr, "—", e instanceof Error ? e.message : e);
+    streams = [];
+  }
+
   return streams
     .filter(([, s]) => s.mint === soagMint)
     .map(([id, s]) => {
