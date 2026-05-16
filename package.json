@@ -2,6 +2,9 @@
   "name": "soag-vault",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "SOAG Vault — lock $SOAG via Streamflow, earn soulbound Barutan badges, get Holder Hunt multipliers.",
   "scripts": {
     "dev": "next dev",

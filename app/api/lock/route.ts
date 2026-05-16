@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PublicKey } from "@solana/web3.js";
 
-import { getLocksForOwner, highestActiveTier } from "@/lib/streamflow";
+import { getLocksForOwnerDirect, highestActiveTierDirect } from "@/lib/streamflow-rpc";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -15,8 +15,8 @@ export async function GET(req: Request) {
 
   try {
     const pk = new PublicKey(owner);
-    const locks = await getLocksForOwner(pk);
-    const tier = highestActiveTier(locks);
+    const locks = await getLocksForOwnerDirect(pk);
+    const tier = highestActiveTierDirect(locks);
     return NextResponse.json({
       tier,
       locks: locks.map((l) => ({
