@@ -7,7 +7,7 @@ import {
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
 import { BN } from "bn.js";
 
-import { SOAG_MINT, SOAG_DECIMALS } from "./soag";
+import { getSoagMint, SOAG_DECIMALS } from "./soag";
 import { TIERS, TierId, tierForDuration } from "./tiers";
 
 const RPC_URL =
@@ -60,7 +60,7 @@ export async function createSoagLock(args: {
 
   const params: ICreateStreamData = {
     recipient: args.wallet.publicKey.toBase58(),
-    tokenId: SOAG_MINT.toBase58(),
+    tokenId: getSoagMint().toBase58(),
     start,
     amount: new BN(args.amount.toString()),
     period: 1,
@@ -100,7 +100,7 @@ export async function getLocksForOwner(owner: PublicKey): Promise<LockSummary[]>
     [string, Stream]
   >;
 
-  const soagMint = SOAG_MINT.toBase58();
+  const soagMint = getSoagMint().toBase58();
   return streams
     .filter(([, s]) => s.mint === soagMint)
     .map(([id, s]) => {

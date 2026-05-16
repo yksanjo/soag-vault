@@ -3,6 +3,9 @@ import { PublicKey } from "@solana/web3.js";
 
 import { getLocksForOwner, highestActiveTier } from "@/lib/streamflow";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const owner = searchParams.get("owner");

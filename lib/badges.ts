@@ -29,11 +29,13 @@ export function umiWithAuthority(secretKey: Uint8Array): Umi {
   return u.use(keypairIdentity(kp));
 }
 
-const TREE = () => publicKey(process.env.NEXT_PUBLIC_BADGE_MERKLE_TREE!);
+import { cleanPubkey } from "./soag";
+
+const TREE = () => publicKey(cleanPubkey(process.env.NEXT_PUBLIC_BADGE_MERKLE_TREE, ""));
 const COLLECTION = () =>
-  publicKey(process.env.NEXT_PUBLIC_BADGE_COLLECTION_MINT!);
+  publicKey(cleanPubkey(process.env.NEXT_PUBLIC_BADGE_COLLECTION_MINT, ""));
 const METADATA_BASE = () =>
-  (process.env.BADGE_METADATA_BASE_URL || "").replace(/\/$/, "");
+  (process.env.BADGE_METADATA_BASE_URL || "").trim().replace(/\\n$/g, "").replace(/\/$/, "");
 
 export function badgeMetadataUri(tier: TierId): string {
   return `${METADATA_BASE()}/${tier}.json`;

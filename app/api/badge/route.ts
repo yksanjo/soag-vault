@@ -4,6 +4,9 @@ import { PublicKey } from "@solana/web3.js";
 import { getLocksForOwner, highestActiveTier } from "@/lib/streamflow";
 import { TIERS } from "@/lib/tiers";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 /**
  * Public API consumed by Holder Hunt (and any other ecosystem app)
  * to look up a wallet's current badge tier + multiplier.
