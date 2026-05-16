@@ -97,40 +97,45 @@ export async function createSoagLock(args: {
 }
 
 export async function getLocksForOwner(owner: PublicKey): Promise<LockSummary[]> {
-  const client = solanaStreamClient();
-  const soagMint = getSoagMint().toBase58();
-  const ownerStr = owner.toBase58();
-
-  // Query both directions because users lock to themselves (sender = recipient).
-  // SDK throws on wallets with zero streams — catch and treat as empty.
-  let streams: Array<[string, Stream]> = [];
   try {
-    streams = (await client.get({
-      address: ownerStr,
-      type: StreamType.All,
-      direction: StreamDirection.All,
-    })) as Array<[string, Stream]>;
-  } catch (e) {
-    console.warn("[streamflow] get() threw for", ownerStr, "—", e instanceof Error ? e.message : e);
-    streams = [];
-  }
+    const client = solanaStreamClient();
+    const soagMint = getSoagMint().toBase58();
+    const ownerStr = owner.toBase58();
 
-  return streams
-    .filter(([, s]) => s.mint === soagMint)
-    .map(([id, s]) => {
-      const durationSeconds = Number(s.end) - Number(s.start);
-      const tier = tierForDuration(durationSeconds);
-      return {
-        streamId: id,
-        owner: s.recipient,
-        amount: BigInt(s.depositedAmount.toString()),
-        startTs: Number(s.start),
-        endTs: Number(s.end),
-        withdrawnAmount: BigInt(s.withdrawnAmount.toString()),
-        canceled: Number(s.canceledAt ?? 0) > 0,
-        tier,
-      } satisfies LockSummary;
-    });
+    // Query both directions because users lock to themselves (sender = recipient).
+    // SDK throws on wallets with zero streams — catch and treat as empty.
+    let streams: Array<[string, Stream]> = [];
+    try {
+      streams = (await client.get({
+        address: ownerStr,
+        type: StreamType.All,
+        direction: StreamDirection.All,
+      })) as Array<[string, Stream]>;
+    } catch (e) {
+      console.warn("[streamflow] get() threw for", ownerStr, "—", e instanceof Error ? e.message : e);
+      return [];
+    }
+
+    return streams
+      .filter(([, s]) => s.mint === soagMint)
+      .map(([id, s]) => {
+        const durationSeconds = Number(s.end) - Number(s.start);
+        const tier = tierForDuration(durationSeconds);
+        return {
+          streamId: id,
+          owner: s.recipient,
+          amount: BigInt(s.depositedAmount.toString()),
+          startTs: Number(s.start),
+          endTs: Number(s.end),
+          withdrawnAmount: BigInt(s.withdrawnAmount.toString()),
+          canceled: Number(s.canceledAt ?? 0) > 0,
+          tier,
+        } satisfies LockSummary;
+      });
+  } catch (outer) {
+    console.error("[streamflow] getLocksForOwner outer throw:", outer instanceof Error ? outer.stack : outer);
+    return [];
+  }
 }
 
 export function highestActiveTier(locks: LockSummary[]): TierId | null {
