@@ -3,14 +3,10 @@ import {
   mplBubblegum,
   mintToCollectionV1,
   parseLeafFromMintToCollectionV1Transaction,
+  TokenStandard,
+  TokenProgramVersion,
 } from "@metaplex-foundation/mpl-bubblegum";
-import {
-  keypairIdentity,
-  publicKey,
-  some,
-  none,
-  Umi,
-} from "@metaplex-foundation/umi";
+import { keypairIdentity, publicKey, Umi } from "@metaplex-foundation/umi";
 import { Connection, PublicKey } from "@solana/web3.js";
 
 import { TIERS, TierId } from "./tiers";
@@ -68,10 +64,10 @@ export async function mintBadge(args: {
       ],
       isMutable: false,
       primarySaleHappened: false,
-      tokenStandard: some({ __kind: "NonFungible" } as never),
-      uses: none(),
-      tokenProgramVersion: { __kind: "Original" } as never,
-      editionNonce: none(),
+      tokenStandard: TokenStandard.NonFungible,
+      uses: null,
+      tokenProgramVersion: TokenProgramVersion.Original,
+      editionNonce: null,
     },
   });
 
