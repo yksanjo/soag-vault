@@ -1,25 +1,51 @@
 "use client";
-import { useState } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useEffect, useState } from "react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import type { Transaction } from "@solana/web3.js";
+import { LAMPORTS_PER_SOL, type Transaction } from "@solana/web3.js";
 
 import { TIERS, TIER_ORDER, TierId } from "@/lib/tiers";
 import { toBaseUnits } from "@/lib/soag";
 import { TierCard } from "./TierCard";
 
+// Streamflow lockup needs ~0.012 SOL: stream PDA rent + Token-2022 escrow ATA rent + fees.
+// Warn the user below 0.02 SOL so they top up before the wallet returns a simulation failure.
+const MIN_SOL_FOR_LOCK = 0.02;
+
 export function LockForm() {
   const wallet = useWallet();
+  const { connection } = useConnection();
   const { connected, publicKey } = wallet;
   const [tier, setTier] = useState<TierId>("silver");
   const [amount, setAmount] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [signature, setSignature] = useState<string | null>(null);
+  const [solBalance, setSolBalance] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!publicKey) {
+      setSolBalance(null);
+      return;
+    }
+    let cancelled = false;
+    connection
+      .getBalance(publicKey)
+      .then((lamports) => {
+        if (!cancelled) setSolBalance(lamports / LAMPORTS_PER_SOL);
+      })
+      .catch(() => {
+        if (!cancelled) setSolBalance(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [connection, publicKey, signature]);
 
   const minAmount = Number(TIERS[tier].minLockAmount);
   const amountNum = Number(amount || "0");
-  const valid = connected && amountNum >= minAmount;
+  const hasEnoughSol = solBalance === null || solBalance >= MIN_SOL_FOR_LOCK;
+  const valid = connected && amountNum >= minAmount && hasEnoughSol;
 
   async function onLock() {
     if (!publicKey || !valid || !wallet.signTransaction) return;
@@ -82,6 +108,14 @@ export function LockForm() {
             placeholder={`${minAmount.toLocaleString()}`}
             className="w-full bg-transparent border border-[var(--border)] rounded-lg p-3 text-lg font-mono outline-none focus:border-white/30"
           />
+          {connected && solBalance !== null && solBalance < MIN_SOL_FOR_LOCK && (
+            <div className="mt-3 text-sm font-mono p-3 rounded-lg border border-yellow-500/40 bg-yellow-500/5 text-yellow-200">
+              ⚠ Low SOL: <span className="text-white">{solBalance.toFixed(4)} SOL</span> in
+              wallet. You need at least <span className="text-white">{MIN_SOL_FOR_LOCK} SOL</span>{" "}
+              to cover Streamflow rent + fees. Top up first, otherwise your wallet will say
+              "Transaction may fail."
+            </div>
+          )}
           <div className="mt-4 flex items-center justify-between gap-3">
             {connected ? (
               <button
@@ -89,7 +123,11 @@ export function LockForm() {
                 onClick={onLock}
                 className="btn"
               >
-                {submitting ? "Locking…" : `Lock for ${TIERS[tier].lockDays} days`}
+                {submitting
+                  ? "Locking…"
+                  : !hasEnoughSol
+                    ? "Need more SOL"
+                    : `Lock for ${TIERS[tier].lockDays} days`}
               </button>
             ) : (
               <WalletMultiButton />
