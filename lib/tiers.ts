@@ -63,7 +63,29 @@ export const TIERS: Record<TierId, Tier> = {
 
 export const TIER_ORDER: TierId[] = ["bronze", "silver", "gold"];
 
-export function tierForDuration(lockSeconds: number): TierId | null {
+/**
+ * Classify a Streamflow lock into a Barutan tier.
+ *
+ * Streamflow contracts express duration two ways:
+ *   - Linear vest (start = now, end = now + N): contract duration = N. Used by our LockForm.
+ *   - Cliff-at-date (start = end ≈ unlockDate): contract duration ≈ 0, but funds
+ *     are locked from creation until end. Used by streamflow.finance UI when the
+ *     user picks "release on date X."
+ *
+ * For tiering we care about the *effective* lock time the user is committing to
+ * from now until unlock. If the contract duration looks like a cliff-at-date
+ * (≤ 60 s gap between start and end), fall back to (endTs - now) as the
+ * effective duration.
+ */
+export function tierForDuration(
+  lockSeconds: number,
+  opts?: { endTs?: number; nowSec?: number },
+): TierId | null {
+  const isCliffAtDate = lockSeconds <= 60 && opts?.endTs !== undefined;
+  if (isCliffAtDate) {
+    const now = opts?.nowSec ?? Math.floor(Date.now() / 1000);
+    lockSeconds = Math.max(0, opts!.endTs! - now);
+  }
   if (lockSeconds >= TIERS.gold.lockSeconds) return "gold";
   if (lockSeconds >= TIERS.silver.lockSeconds) return "silver";
   if (lockSeconds >= TIERS.bronze.lockSeconds) return "bronze";

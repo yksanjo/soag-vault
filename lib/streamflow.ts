@@ -120,7 +120,7 @@ export async function getLocksForOwner(owner: PublicKey): Promise<LockSummary[]>
       .filter(([, s]) => s.mint === soagMint)
       .map(([id, s]) => {
         const durationSeconds = Number(s.end) - Number(s.start);
-        const tier = tierForDuration(durationSeconds);
+        const tier = tierForDuration(durationSeconds, { endTs: Number(s.end) });
         return {
           streamId: id,
           owner: s.recipient,

@@ -71,7 +71,7 @@ async function findAllSoagLocks(): Promise<Locker[]> {
       startTs,
       endTs,
       canceled: canceledAt > 0,
-      tier: tierForDuration(endTs - startTs),
+      tier: tierForDuration(endTs - startTs, { endTs }),
     };
   });
 }

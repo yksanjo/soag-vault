@@ -121,7 +121,7 @@ export async function getLocksForOwnerDirect(
       endTs,
       withdrawnAmount: readU64LE(data, OFFSETS.withdrawnAmount),
       canceled: canceledAt > 0,
-      tier: tierForDuration(durationSeconds),
+      tier: tierForDuration(durationSeconds, { endTs }),
     } satisfies RawLock;
   });
 }

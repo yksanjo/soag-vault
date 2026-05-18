@@ -94,7 +94,7 @@ async function findActiveSoagLocks(): Promise<ActiveLock[]> {
       data.subarray(OFFSETS.recipient, OFFSETS.recipient + 32),
     ).toBase58();
     const amount = data.readBigUInt64LE(OFFSETS.depositedAmount);
-    const tier = tierForDuration(endTs - startTs);
+    const tier = tierForDuration(endTs - startTs, { endTs, nowSec: now });
 
     if (!tier) continue;
     const minBase = TIERS[tier].minLockAmount * 10n ** BigInt(SOAG_DECIMALS);
